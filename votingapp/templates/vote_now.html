@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vote Now | Online Voting System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'vote.css' %}" rel="stylesheet">
+</head>
+<body class="vote-bg">
+<div class="vote-container mx-auto my-5">
+
+    <!-- Header -->
+    <div class="vote-header d-flex align-items-center justify-content-between">
+        <div>
+            <div class="vote-title">VOTE NOW</div>
+            <div class="vote-nav">
+                <button class="vote-nav-btn active">Process Status</button>
+                <button class="vote-nav-btn">Past Results</button>
+            </div>
+        </div>
+        <img src="https://via.placeholder.com/400x40" alt="Flag" class="flag-bar">
+    </div>
+
+    <!-- Profile/Info Card -->
+    <div class="profile-card d-flex align-items-center justify-content-between">
+        <div>
+            <div class="profile-title">Indiando Roneboné Onseal7Vetten</div>
+            <div class="profile-desc">
+                Panel: This is sample dummy text for description. 
+                It explains the panel or user details for demonstration.
+            </div>
+        </div>
+        <img src="https://via.placeholder.com/120" alt="Profile" class="profile-img">
+    </div>
+
+    <!-- Candidate List -->
+    <div class="candidate-list">
+
+        <!-- Candidate 1 -->
+        <div class="candidate-section">
+            <div class="section-label">Selected Candidate</div>
+            <div class="candidate-card d-flex align-items-center">
+                <img src="https://via.placeholder.com/100" class="candidate-photo" alt="Candidate">
+                <div class="candidate-info flex-grow-1">
+                    <div class="candidate-name">Cesc Big, Notig</div>
+                </div>
+                <button class="vote-btn">VOTE</button>
+            </div>
+        </div>
+
+        <!-- Candidate 2 -->
+        <div class="candidate-section">
+            <div class="section-label">Party Candidate</div>
+            <div class="candidate-card d-flex align-items-center">
+                <img src="https://via.placeholder.com/100" class="candidate-photo" alt="Candidate">
+                <div class="candidate-info flex-grow-1">
+                    <div class="candidate-name">Ant Ecal, Coal</div>
+                </div>
+                <button class="vote-btn">VOTE</button>
+            </div>
+        </div>
+
+        <!-- Candidate 3 -->
+        <div class="candidate-section">
+            <div class="section-label">Polting Instructions</div>
+            <div class="candidate-card d-flex align-items-center">
+                <img src="https://via.placeholder.com/100" class="candidate-photo" alt="Candidate">
+                <div class="candidate-info flex-grow-1">
+                    <div class="candidate-name">Rotfiog</div>
+                </div>
+                <button class="vote-btn">VOTE</button>
+            </div>
+        </div>
+
+        <!-- Candidate 4 -->
+        <div class="candidate-section">
+            <div class="section-label">Paring Party</div>
+            <div class="candidate-card d-flex align-items-center">
+                <img src="https://via.placeholder.com/100" class="candidate-photo" alt="Candidate">
+                <div class="candidate-info flex-grow-1">
+                    <div class="candidate-name">Be Solv Iting</div>
+                </div>
+                <button class="vote-btn">VOTE</button>
+            </div>
+        </div>
+
+        <!-- Candidate 5 -->
+        <div class="candidate-section">
+            <div class="section-label">Voting Instructions</div>
+            <div class="candidate-card d-flex align-items-center">
+                <img src="https://via.placeholder.com/100" class="candidate-photo" alt="Candidate">
+                <div class="candidate-info flex-grow-1">
+                    <div class="candidate-name">Eate</div>
+                </div>
+                <button class="vote-btn">VOTE</button>
+            </div>
+        </div>
+
+        <!-- Candidate 6 -->
+        <div class="candidate-section">
+            <div class="section-label">Your Details</div>
+            <div class="candidate-card d-flex align-items-center">
+                <img src="https://via.placeholder.com/100" class="candidate-photo" alt="Candidate">
+                <div class="candidate-info flex-grow-1">
+                    <div class="candidate-name">Reor icopa.</div>
+                </div>
+                <button class="vote-btn">VOTE</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Submit Button -->
+    <button class="submit-vote-btn w-100 mt-4">Submit Vote</button>
+
+</div>
+</body>
+</html>

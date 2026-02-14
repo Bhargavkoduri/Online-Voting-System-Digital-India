@@ -1,0 +1,305 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - Online Voting{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        min-height: 100vh;
+    }
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+    .dashboard-title {
+        color: #1a237e;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2.5rem;
+    }
+    .stat-card {
+        background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .stat-card h3 {
+        font-size: 2.5rem;
+        margin: 10px 0;
+        font-weight: bold;
+    }
+    .stat-card.orange {
+        background: linear-gradient(135deg, #ff6b35 0%, #ff8a50 100%);
+    }
+    .stat-card.green {
+        background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    }
+    .stat-card.blue {
+        background: linear-gradient(135deg, #2196F3 0%, #42a5f5 100%);
+    }
+    .live-section {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .live-indicator {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        background: #4caf50;
+        border-radius: 50%;
+        margin-right: 8px;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    .recent-votes {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    .vote-item {
+        padding: 12px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .vote-item:last-child {
+        border-bottom: none;
+    }
+    .vote-item:hover {
+        background: #f5f5f5;
+    }
+    .candidate-bar {
+        background: #e3f2fd;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    .bar-fill {
+        height: 35px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: width 0.5s ease;
+    }
+    .refresh-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #1a237e;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        cursor: pointer;
+        z-index: 1000;
+    }
+    .refresh-btn:hover {
+        background: #283593;
+        transform: rotate(180deg);
+        transition: transform 0.5s;
+    }
+    .auto-refresh-badge {
+        background: #4caf50;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-left: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2 class="dashboard-title">
+        ADMIN DASHBOARD
+        <span class="auto-refresh-badge" id="refreshStatus">Auto-refresh: ON</span>
+    </h2>
+    
+    <!-- Statistics Cards -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="stat-card" id="totalVotesCard">
+                <h6>TOTAL VOTES</h6>
+                <h3 id="totalVotes">{{ total_votes|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card orange">
+                <h6>TURNOUT</h6>
+                <h3 id="turnout">{{ turnout_percentage|default:0 }}%</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card green">
+                <h6>VOTERS</h6>
+                <h3>{{ total_voters|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card blue">
+                <h6>VOTES (Last Hour)</h6>
+                <h3 id="votesLastHour">{{ votes_last_hour|default:0 }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Live Votes Section -->
+        <div class="col-md-6">
+            <div class="live-section">
+                <h4 class="mb-3">
+                    <span class="live-indicator"></span>
+                    LIVE VOTES TRACKING
+                </h4>
+                <div class="recent-votes" id="recentVotes">
+                    {% if recent_votes %}
+                        {% for vote in recent_votes %}
+                        <div class="vote-item">
+                            <div>
+                                <strong>{{ vote.user.username }}</strong> voted for
+                                <strong style="color: #1a237e;">{{ vote.candidate.name }}</strong>
+                                <br>
+                                <small class="text-muted">{{ vote.candidate.party.name }} • {{ vote.timestamp|date:"H:i:s" }}</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted text-center">No votes yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Votes per Candidate -->
+        <div class="col-md-6">
+            <div class="live-section">
+                <h4 class="mb-3">VOTES PER CANDIDATE</h4>
+                <div id="candidateVotes">
+                    {% if candidate_votes %}
+                        {% for cv in candidate_votes %}
+                            <div class="candidate-bar">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ cv.name }}</strong>
+                                    <span id="votes-{{ cv.id }}">{{ cv.vote_count }} votes ({{ cv.vote_percentage|floatformat:1 }}%)</span>
+                                </div>
+                                <div class="bar-fill" id="bar-{{ cv.id }}" style="width: {{ cv.vote_percentage|floatformat:1 }}%; background: {% cycle '#2196F3' '#f44336' '#4caf50' '#ff9800' %};">
+                                    {{ cv.vote_percentage|floatformat:1 }}%
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No votes yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Controls -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="live-section">
+                <h4 class="mb-3">ADMIN CONTROLS</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'dashboard:manage_candidates' %}" class="btn btn-primary">Manage Candidates</a>
+                    <a href="{% url 'dashboard:add_candidate' %}" class="btn btn-success">Add Candidate</a>
+                    <a href="{% url 'dashboard:manage_parties' %}" class="btn btn-info">Manage Parties</a>
+                    <a href="{% url 'dashboard:view_voters' %}" class="btn btn-warning">View All Voters</a>
+                    <a href="{% url 'voting:results' %}" class="btn btn-secondary">View Results Page</a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-primary">Go to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="refresh-btn" onclick="refreshData()" title="Refresh Data">
+    🔄
+</button>
+
+<script>
+    let autoRefresh = true;
+    let refreshInterval;
+
+    function refreshData() {
+        fetch('{% url "dashboard:live_votes_api" %}')
+            .then(response => response.json())
+            .then(data => {
+                // Update total votes
+                document.getElementById('totalVotes').textContent = data.total_votes;
+                
+                // Update candidate votes
+                data.candidates.forEach(candidate => {
+                    const votesElement = document.getElementById('votes-' + candidate.name.replace(/\s+/g, '-'));
+                    const barElement = document.getElementById('bar-' + candidate.name.replace(/\s+/g, '-'));
+                    if (votesElement) {
+                        votesElement.textContent = candidate.votes + ' votes (' + candidate.percentage + '%)';
+                    }
+                    if (barElement) {
+                        barElement.style.width = candidate.percentage + '%';
+                        barElement.textContent = candidate.percentage + '%';
+                    }
+                });
+
+                // Update recent votes
+                const recentVotesDiv = document.getElementById('recentVotes');
+                if (data.recent_votes.length > 0) {
+                    recentVotesDiv.innerHTML = data.recent_votes.map(vote => `
+                        <div class="vote-item">
+                            <div>
+                                <strong>${vote.voter}</strong> voted for
+                                <strong style="color: #1a237e;">${vote.candidate}</strong>
+                                <br>
+                                <small class="text-muted">${vote.party} • ${vote.time}</small>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    }
+
+    // Auto-refresh every 3 seconds
+    if (autoRefresh) {
+        refreshInterval = setInterval(refreshData, 3000);
+    }
+
+    // Toggle auto-refresh
+    document.getElementById('refreshStatus').addEventListener('click', function() {
+        autoRefresh = !autoRefresh;
+        if (autoRefresh) {
+            this.textContent = 'Auto-refresh: ON';
+            this.style.background = '#4caf50';
+            refreshInterval = setInterval(refreshData, 3000);
+        } else {
+            this.textContent = 'Auto-refresh: OFF';
+            this.style.background = '#f44336';
+            clearInterval(refreshInterval);
+        }
+    });
+
+    // Initial load
+    refreshData();
+</script>
+{% endblock %}

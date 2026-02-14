@@ -1,0 +1,157 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Results - Online Voting{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        min-height: 100vh;
+    }
+    .results-container {
+        max-width: 900px;
+        margin: 30px auto;
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .page-title {
+        color: #1a237e;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2rem;
+    }
+    .india-gate {
+        text-align: center;
+        margin: 20px 0;
+        opacity: 0.3;
+    }
+    .result-card {
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+    }
+    .result-card.winner {
+        border-color: #4caf50;
+        background: #f1f8e9;
+    }
+    .candidate-photo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #1a237e;
+    }
+    .progress-bar-container {
+        background: #e0e0e0;
+        height: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin: 10px 0;
+    }
+    .progress-bar-fill {
+        height: 100%;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        transition: width 0.5s;
+    }
+    .vote-percentage {
+        background: #1a237e;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        display: inline-block;
+        margin-left: 10px;
+    }
+    .winner-badge {
+        background: #4caf50;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+    .total-votes {
+        text-align: center;
+        margin: 30px 0;
+        padding: 20px;
+        background: #f5f5f5;
+        border-radius: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <h2 class="page-title">Results</h2>
+    
+    <div class="india-gate">
+        <div style="font-size: 3rem; color: #666;">🏛️</div>
+        <p style="color: #999; margin-top: 10px;">INDIA</p>
+    </div>
+
+    <div class="total-votes">
+        <h4>Total Votes Cast: <strong>{{ total_votes }}</strong></h4>
+    </div>
+
+    {% if candidates %}
+        {% for candidate in candidates %}
+            <div class="result-card {% if candidate == winner %}winner{% endif %}">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        {% if candidate.photo %}
+                            <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}" class="candidate-photo">
+                        {% else %}
+                            <img src="https://ui-avatars.com/api/?name={{ candidate.name }}&size=80&background=1a237e&color=fff" alt="{{ candidate.name }}" class="candidate-photo">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <h5>{{ candidate.name }}</h5>
+                        <p class="mb-0"><strong>{{ candidate.party.name }}</strong></p>
+                    </div>
+                    <div class="col-md-4">
+                        {% if total_votes > 0 %}
+                            {% widthratio candidate.vote_count total_votes 100 as percentage %}
+                        {% else %}
+                            {% widthratio 0 1 100 as percentage %}
+                        {% endif %}
+                        
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: {{ percentage }}%; background: {% cycle '#4caf50' '#ff9800' '#9e9e9e' '#e0e0e0' %};">
+                                {% if percentage > 10 %}{{ percentage }}%{% endif %}
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <span class="vote-percentage">{{ percentage }}%</span>
+                            {% if candidate == winner %}
+                                <span class="winner-badge">WINNER</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+
+        {% if winner %}
+            <div class="alert alert-success text-center mt-4">
+                <h4>🏆 Winner: <strong>{{ winner.name }}</strong> ({{ winner.party.name }})</h4>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info">
+            No results available yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

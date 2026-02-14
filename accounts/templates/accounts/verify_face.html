@@ -1,0 +1,245 @@
+{% extends 'accounts/base.html' %} {% load static %} {% block title %}Face
+Verification - Online Voting{% endblock %} {% block extra_css %}
+<style>
+  body {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    min-height: 100vh;
+  }
+  .face-verify-container {
+    max-width: 700px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  .verify-title {
+    color: #1a237e;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .webcam-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+  #video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  #canvas {
+    display: none;
+  }
+  .verify-btn {
+    background: #1a237e;
+    color: white;
+    padding: 12px 30px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    font-size: 1.1rem;
+  }
+  .verify-btn:hover {
+    background: #283593;
+  }
+  .verify-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  .instructions {
+    background: #e3f2fd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .instructions h5 {
+    color: #1a237e;
+    margin-bottom: 10px;
+  }
+  .instructions ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .status-message {
+    text-align: center;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    display: none;
+  }
+  .status-message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+  .status-message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+  .status-message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+  }
+  .loading {
+    text-align: center;
+    display: none;
+  }
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3em;
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="face-verify-container">
+  <h2 class="verify-title">Face Verification</h2>
+
+  <div class="instructions">
+    <h5>Please verify your identity:</h5>
+    <ul>
+      <li>Look directly at the camera</li>
+      <li>Ensure good lighting</li>
+      <li>Keep your face centered</li>
+      <li>Click "Verify Face" when ready</li>
+    </ul>
+  </div>
+
+  <div id="statusMessage" class="status-message"></div>
+
+  <div class="webcam-container">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Verifying...</span>
+    </div>
+    <p>Verifying your face...</p>
+  </div>
+
+  <button id="verifyBtn" class="verify-btn" onclick="captureAndVerify()">
+    Verify Face
+  </button>
+
+  <div class="text-center mt-3">
+    <p><a href="{% url 'home' %}">Cancel</a></p>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{% static 'webcam.js' %}"></script>
+<script>
+  // Initialize webcam on page load
+  window.addEventListener("DOMContentLoaded", function () {
+    initWebcam();
+  });
+
+  // Cleanup on page unload
+  window.addEventListener("beforeunload", function () {
+    stopWebcam();
+  });
+
+  function captureAndVerify() {
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const loading = document.getElementById("loading");
+    const statusMessage = document.getElementById("statusMessage");
+
+    if (!stream) {
+      showMessage("Please wait for camera to initialize", "error");
+      return;
+    }
+
+    // Disable button and show loading
+    verifyBtn.disabled = true;
+    loading.style.display = "block";
+    statusMessage.style.display = "none";
+
+    // Set canvas to a smaller width to reduce upload and server processing time
+    const targetWidth = 320; // smaller width for faster processing
+    const targetHeight = Math.round(
+      video.videoHeight * (targetWidth / video.videoWidth)
+    );
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+
+    // Draw video frame to canvas
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Convert canvas to base64 (smaller image => faster upload & processing)
+    const imageData = canvas.toDataURL("image/jpeg", 0.7);
+
+    // Send to server
+    fetch('{% url "check_face_match" %}', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+      },
+      body: JSON.stringify({
+        image: imageData,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        loading.style.display = "none";
+        verifyBtn.disabled = false;
+
+        if (data.success && data.verified) {
+          showMessage(data.message || "Face verified successfully!", "success");
+          setTimeout(() => {
+            window.location.href = '{% url "voting:vote_now" %}';
+          }, 1500);
+        } else {
+          showMessage(
+            data.message ||
+              data.error ||
+              "Face verification failed. Please try again.",
+            "error"
+          );
+        }
+      })
+      .catch((error) => {
+        loading.style.display = "none";
+        verifyBtn.disabled = false;
+        showMessage("An error occurred. Please try again.", "error");
+        console.error("Error:", error);
+      });
+  }
+
+  function showMessage(message, type) {
+    const statusMessage = document.getElementById("statusMessage");
+    statusMessage.textContent = message;
+    statusMessage.className = "status-message " + type;
+    statusMessage.style.display = "block";
+  }
+
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === name + "=") {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+</script>
+{% endblock %}

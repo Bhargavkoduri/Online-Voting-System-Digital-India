@@ -1,0 +1,122 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Vote Now - Online Voting{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        min-height: 100vh;
+    }
+    .vote-container {
+        max-width: 800px;
+        margin: 30px auto;
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .vote-title {
+        color: #1a237e;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2rem;
+    }
+    .candidate-option {
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+    .candidate-option:hover {
+        border-color: #1a237e;
+        background: #f5f5f5;
+    }
+    .candidate-option input[type="radio"]:checked + label {
+        color: #1a237e;
+        font-weight: bold;
+    }
+    .candidate-option input[type="radio"] {
+        margin-right: 15px;
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+    .candidate-option label {
+        cursor: pointer;
+        width: 100%;
+        display: flex;
+        align-items: center;
+    }
+    .candidate-photo {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 15px;
+        border: 2px solid #1a237e;
+    }
+    .btn-submit-vote {
+        background: #1a237e;
+        color: white;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 50px;
+        width: 100%;
+        margin-top: 30px;
+    }
+    .btn-submit-vote:hover {
+        background: #283593;
+        color: white;
+    }
+    .form-check-input:checked {
+        background-color: #1a237e;
+        border-color: #1a237e;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vote-container">
+    <h2 class="vote-title">VOTE NOW</h2>
+    
+    <div class="alert alert-info">
+        <strong>Instructions:</strong> Select your preferred candidate and click "Submit Vote". You can only vote once.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for candidate in candidates %}
+            <div class="candidate-option">
+                <input type="radio" name="candidate" value="{{ candidate.id }}" id="candidate_{{ candidate.id }}" class="form-check-input" required>
+                <label for="candidate_{{ candidate.id }}">
+                    {% if candidate.photo %}
+                        <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}" class="candidate-photo">
+                    {% else %}
+                        <img src="https://ui-avatars.com/api/?name={{ candidate.name }}&size=60&background=1a237e&color=fff" alt="{{ candidate.name }}" class="candidate-photo">
+                    {% endif %}
+                    <div>
+                        <strong>{{ candidate.name }}</strong><br>
+                        <small class="text-muted">{{ candidate.party.name }}</small>
+                    </div>
+                </label>
+            </div>
+        {% empty %}
+            <div class="alert alert-warning">
+                No candidates available for voting.
+            </div>
+        {% endfor %}
+
+        {% if candidates %}
+            <button type="submit" class="btn btn-submit-vote">SUBMIT VOTE</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
+

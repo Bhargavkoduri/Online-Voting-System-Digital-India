@@ -1,0 +1,52 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Manage Parties - Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Parties</h2>
+        <a href="{% url 'dashboard:add_party' %}" class="btn btn-primary">Add New Party</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Party Name</th>
+                    <th>Symbol URL</th>
+                    <th>Candidates</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for party in parties %}
+                    <tr>
+                        <td><strong>{{ party.name }}</strong></td>
+                        <td>
+                            {% if party.symbol_url %}
+                                <a href="{{ party.symbol_url }}" target="_blank">View Symbol</a>
+                            {% else %}
+                                <span class="text-muted">No symbol</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ party.candidates.count }}</td>
+                        <td>
+                            <a href="{% url 'dashboard:manage_candidates' %}" class="btn btn-sm btn-info">View Candidates</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">No parties found. <a href="{% url 'dashboard:add_party' %}">Add one</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-3">
+        <a href="{% url 'dashboard:admin_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,185 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Home - Online Voting – Digital India{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        min-height: 100vh;
+    }
+    .hero-section {
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: #1a237e;
+        line-height: 1.2;
+        margin-bottom: 30px;
+    }
+    .start-voting-btn {
+        background: #ff6b35;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.3s;
+    }
+    .start-voting-btn:hover {
+        transform: scale(1.05);
+        color: white;
+    }
+    .parliament-bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 300px;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><path d="M0,200 Q300,100 600,150 T1200,200 L1200,300 L0,300 Z" fill="%23b0bec5" opacity="0.3"/></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.2;
+    }
+    .info-cards {
+        margin-top: 60px;
+    }
+    .info-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+        height: 100%;
+    }
+    .info-card:hover {
+        transform: translateY(-5px);
+    }
+    .info-card img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated and not user.has_face_encoding %}
+<div class="container mt-3">
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Face Registration Required:</strong> Please register your face to enable voting. 
+        <a href="{% url 'register_face' %}" class="alert-link">Register Face Now</a>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+{% endif %}
+
+<div class="hero-section">
+    <div class="parliament-bg"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">
+                    Secure.<br>
+                    Transparent.<br>
+                    Digital Voting for All.
+                </h1>
+                <a href="{% url 'register' %}" class="start-voting-btn">Start Voting</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <!-- Indian Flag Illustration -->
+                <div style="position: relative; height: 400px;">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                        <div style="width: 200px; height: 300px; border: 2px solid #333; position: relative;">
+                            <div style="height: 33.33%; background: #FF9933;"></div>
+                            <div style="height: 33.33%; background: white; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #000080; background: white;"></div>
+                            </div>
+                            <div style="height: 33.33%; background: #138808;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container info-cards">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <img src="https://ui-avatars.com/api/?name=Register&background=1a237e&color=fff" alt="Register">
+                <h4>Register</h4>
+                <p>Create your account to participate in digital voting</p>
+                <a href="{% url 'register' %}" class="btn btn-primary">Register Now</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <img src="https://ui-avatars.com/api/?name=Candidates&background=ff6b35&color=fff" alt="Candidates">
+                <h4>View Candidates</h4>
+                <p>See all candidates and their party information</p>
+                <a href="{% url 'voting:candidate_list' %}" class="btn btn-outline-primary">View Candidates</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <img src="https://ui-avatars.com/api/?name=Vote&background=138808&color=fff" alt="Vote">
+                <h4>Cast Your Vote</h4>
+                <p>Exercise your democratic right securely online</p>
+                {% if user.is_authenticated %}
+                    {% if has_voted %}
+                        <a href="{% url 'voting:results' %}" class="btn btn-info">View Results</a>
+                    {% else %}
+                        <a href="{% url 'voting:vote_now' %}" class="btn btn-success">Vote Now</a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-success">Login to Vote</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if user.is_authenticated and candidates %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color: #1a237e;">Current Candidates</h2>
+    <div class="row">
+        {% for candidate in candidates %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm" style="border-radius: 15px;">
+                <div class="card-body text-center">
+                    <h5 class="card-title" style="color: #1a237e;">{{ candidate.name }}</h5>
+                    <p class="text-muted">{{ candidate.party.name }}</p>
+                    {% if candidate.symbol_url %}
+                        <img src="{{ candidate.symbol_url }}" alt="{{ candidate.party.name }}" style="max-width: 100px; max-height: 100px; margin: 10px 0;">
+                    {% endif %}
+                    <p class="mt-2"><small>Votes: {{ candidate.get_vote_count }}</small></p>
+                    {% if not has_voted %}
+                        <a href="{% url 'voting:vote_now' %}" class="btn btn-sm btn-primary mt-2">Vote</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'voting:candidate_list' %}" class="btn btn-outline-primary">View All Candidates</a>
+        {% if not has_voted %}
+            <a href="{% url 'voting:vote_now' %}" class="btn btn-success ms-2">Cast Your Vote</a>
+        {% else %}
+            <a href="{% url 'voting:results' %}" class="btn btn-info ms-2">View Results</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

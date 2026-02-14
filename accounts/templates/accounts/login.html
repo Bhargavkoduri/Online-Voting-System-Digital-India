@@ -1,0 +1,121 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Login - Online Voting{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        min-height: 100vh;
+        position: relative;
+    }
+    .login-container {
+        max-width: 450px;
+        margin: 50px auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 1;
+    }
+    .login-title {
+        color: #1a237e;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2rem;
+    }
+    .flag-icon {
+        width: 30px;
+        height: 20px;
+        display: inline-block;
+        margin-left: 10px;
+        background: linear-gradient(to bottom, #FF9933 33%, white 33%, white 66%, #138808 66%);
+        border: 1px solid #333;
+        position: relative;
+    }
+    .flag-icon::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #000080;
+        border: 1px solid #000;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #424242;
+        margin-top: 15px;
+    }
+    .btn-login {
+        background: #1a237e;
+        color: white;
+        padding: 12px;
+        font-weight: bold;
+        width: 100%;
+        margin-top: 20px;
+    }
+    .btn-login:hover {
+        background: #283593;
+        color: white;
+    }
+    .parliament-outline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 200px;
+        opacity: 0.1;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200"><path d="M0,150 Q200,50 400,100 T800,100 T1200,150 L1200,200 L0,200 Z" fill="%231a237e"/></svg>') no-repeat bottom;
+        background-size: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="parliament-outline"></div>
+<div class="login-container">
+    <h2 class="login-title">
+        Login
+        <span class="flag-icon"></span>
+    </h2>
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label class="form-label">Voter ID / Username</label>
+            <div class="input-group">
+                <span class="input-group-text">👤</span>
+                {{ form.username }}
+            </div>
+            {% if form.username.errors %}
+                <div class="text-danger">{{ form.username.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+                <span class="input-group-text">🔒</span>
+                {{ form.password }}
+            </div>
+            {% if form.password.errors %}
+                <div class="text-danger">{{ form.password.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-login">Login</button>
+        
+        <div class="text-center mt-3">
+            <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

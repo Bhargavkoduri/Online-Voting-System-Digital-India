@@ -1,0 +1,114 @@
+body {
+    background: #f6f8fb;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 40px;
+}
+
+.main-subtitle {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.start-voting-btn {
+    background: #ff6b5b;
+    color: #fff;
+    border-radius: 25px;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    border: none;
+    margin-top: 30px;
+}
+
+.card-group {
+    margin-top: 50px;
+}
+
+.info-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.info-card .btn {
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+.footer {
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.03);
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 0.95rem;
+}
+
+.flag-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+}
+
+/* .banner-img { */
+    /* display: block; */
+    /* width: 100%;
+    max-width: 400px;
+    height: 70vh;
+    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+} */
+
+.main-title {
+    height: 70vh;
+    width: 100%;
+    background-image: url('images/banner.png'); /* make sure path is correct */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+
+    /* Brighten the image */
+    filter: brightness(1.2);
+
+    /* Optional: Overlay text more readable */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+
+@media (max-width: 991px) {
+    .banner-img {
+        max-width: 90%;
+    }
+}

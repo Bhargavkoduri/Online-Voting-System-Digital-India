@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Online Voting System</title>
+    <!-- Bootstrap CSS CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="{% static 'main.css' %}" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+            alt="Logo"
+            width="32"
+            height="32"
+            class="d-inline-block align-text-top"
+          />
+          ONLINE GOVERNMENT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/register/">Register</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Vote Now</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Results</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="contactDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Contact
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Email</a></li>
+                <li><a class="dropdown-item" href="#">Phone</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Section -->
+    <div class="container mt-5">
+      <div class="row align-items-center">
+        <!-- Left: Text -->
+        <div class="col-lg-6">
+          <div class="main-title">
+            Secure.<br />
+            Transparent.<br />
+            Digital Voting for All.
+          </div>
+          <a class="start-voting-btn btn btn-primary" href="/register/"
+            >Register Now</a
+          >
+        </div>
+
+        <!-- Right: Image -->
+        <!-- <div class="col-lg-6 text-center">
+          <img
+            src="{% static 'images/banner.png' %}"
+            alt="Banner"
+            class="banner-img"
+          />
+        </div> -->
+      </div>
+
+      <!-- Info Cards -->
+      <div class="row card-group justify-content-center mt-5">
+        <div class="col-md-4 mb-4">
+          <div class="card info-card">
+            <div>
+              <img
+                src="https://randomuser.me/api/portraits/men/1.jpg"
+                width="40"
+                class="rounded-circle mb-2"
+                
+              />
+            </div>
+            <h5>Register</h5>
+            <p>Voter registration for voting gets started today.</p>
+            <a class="btn btn-primary" href="/register/">Register</a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card info-card">
+            <div>
+              <img
+                src="https://randomuser.me/api/portraits/men/2.jpg"
+                width="40"
+                class="rounded-circle mb-2"
+              />
+            </div>
+            <h5>Candidates</h5>
+            <p>Get to know whom you are voting for.</p>
+            <button class="btn btn-outline-primary">View Candidates</button>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card info-card">
+            <div>
+              <img
+                src="https://randomuser.me/api/portraits/men/3.jpg"
+                width="40"
+                class="rounded-circle mb-2"
+              />
+            </div>
+            <h5>Cast Your Vote</h5>
+            <p>Voting made easier and transparent. Vote today!</p>
+            <button class="btn btn-outline-primary">Start Voting</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container footer mt-5">
+      <div class="row">
+        <div class="col-md-4">
+          <strong>Online Voting HQ</strong><br />
+          Dr. A.P.J. Abdul Kalam Building, Floor 2B,<br />
+          onlinevoting@gov.in<br />
+          Punjab, India.
+        </div>
+        <div class="col-md-4">
+          <strong>Quick Links</strong><br />
+          <a href="#">FAQs</a><br />
+          <a href="#">Privacy Policy</a><br />
+          <a href="#">Terms & Conditions</a>
+        </div>
+        <div class="col-md-4">
+          <strong>Helpline</strong><br />
+          Voter Support: <span style="color: #ff6b5b">1800-123-456</span><br />
+          Email: support@onlinevoting.gov.in
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

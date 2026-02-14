@@ -1,0 +1,159 @@
+.vote-bg {
+  background: #eaf3fa;
+  min-height: 100vh;
+}
+
+.vote-container {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.10);
+  max-width: 480px;
+  padding: 0 0 32px 0;
+}
+
+.vote-header {
+  background: #233a6c;
+  border-radius: 28px 28px 0 0;
+  padding: 24px 32px 16px 32px;
+  color: #fff;
+  position: relative;
+}
+
+.vote-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.vote-nav {
+  margin-top: 12px;
+}
+
+.vote-nav-btn {
+  background: #fff;
+  color: #233a6c;
+  border: none;
+  border-radius: 16px;
+  padding: 6px 18px;
+  margin-right: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.vote-nav-btn.active,
+.vote-nav-btn:hover {
+  background: #f7b731;
+  color: #233a6c;
+}
+
+.flag-bar {
+  height: 32px;
+  margin-left: 16px;
+}
+
+.profile-card {
+  background: #f7fafd;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 18px 24px;
+  margin: 24px 24px 0 24px;
+}
+
+.profile-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #233a6c;
+}
+
+.profile-desc {
+  font-size: 0.97rem;
+  color: #444;
+  margin-top: 4px;
+}
+
+.profile-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid #e0e6ed;
+  margin-left: 18px;
+}
+
+.candidate-list {
+  margin: 24px 24px 0 24px;
+}
+
+.candidate-section {
+  margin-bottom: 18px;
+}
+
+.section-label {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #233a6c;
+  margin-bottom: 6px;
+}
+
+.candidate-card {
+  background: #f6f8fb;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.candidate-photo {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #e0e6ed;
+  margin-right: 18px;
+}
+
+.candidate-info {
+  flex: 1;
+}
+
+.candidate-name {
+  font-weight: 600;
+  font-size: 1.08rem;
+  color: #222;
+}
+
+.vote-btn {
+  border-radius: 18px;
+  font-weight: 600;
+  padding: 6px 28px;
+  font-size: 1rem;
+  border: none;
+  background: #fff;
+  color: #233a6c;
+  border: 2px solid #233a6c;
+  transition: background 0.2s, color 0.2s;
+}
+
+.vote-btn:hover {
+  background: #233a6c;
+  color: #fff;
+}
+
+.submit-vote-btn {
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 12px 0;
+  background: #233a6c;
+  color: #fff;
+  border: none;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  transition: background 0.2s;
+}
+
+.submit-vote-btn:hover {
+  background: #1a2850;
+}
